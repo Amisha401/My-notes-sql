@@ -1,0 +1,36 @@
+DDL Commands
+│
+├── CREATE
+│   ├── Eliminates: Nothing                                   
+│   ├── Purpose: Create objects
+│   └── Affects: Structure only
+│CREATE TABLE Student (...);
+
+├── ALTER
+│   ├── Eliminates: Column (if DROP)
+│   ├── Modifies: Structure
+│   ├── Data: Partially affected
+│ALTER TABLE Student DROP COLUMN age;
+
+├── DROP
+│   ├── Eliminates: Data
+│   ├── Eliminates: Structure
+│   ├── Permanent deletion
+│   └── Rollback: Not possible
+DROP TABLE Student;
+
+│
+├── TRUNCATE
+│   ├── Eliminates: All rows (Data)
+│   ├── Structure: Remains
+│   ├── Faster than DELETE
+│   └── Rollback: Not possible
+TRUNCATE TABLE Student;
+
+│
+└── RENAME
+    ├── Eliminates: Old name
+    ├── Data: Safe
+    └── Structure: Same
+RENAME TABLE Student TO Students;
+

@@ -1,0 +1,91 @@
+🧠 MIND MAP LABELS – DML COMMANDS (SQL)
+DML (Data Manipulation Language)
+DML Commands
+│
+├── INSERT
+│   ├── Eliminates: Nothing
+│   ├── Adds: New rows
+│   ├── Affects: Data only
+│
+├── UPDATE
+│   ├── Eliminates: Old values
+│   ├── Modifies: Existing data
+│   ├── Structure: Not affected
+│
+├── DELETE
+│   ├── Eliminates: Selected rows
+│   ├── WHERE clause: Optional
+│   ├── Rollback: Possible
+│
+└── MERGE
+    ├── Eliminates: Old rows (if matched)
+    ├── Inserts: New rows
+    ├── Updates: Existing rows
+
+🧪 VERY IMPORTANT DIFFERENCE (EXAM POINT)
+DELETE vs TRUNCATE
+│
+├── DELETE → DML → Row by row → Rollback possible
+├── TRUNCATE → DDL → All rows → No rollback
+
+🛠️ AUTO-GENERATE MIND MAP (COPY-PASTE PROMPT)
+
+Use DiagramGPT / Miro AI:
+
+Create a mind map for DML commands in SQL including INSERT, UPDATE, DELETE, and MERGE with elimination behavior.
+
+📊 QUICK COMPARISON TABLE
+Command	Eliminates Data	Rollback	Structure
+INSERT	❌ No	✅ Yes	Safe
+UPDATE	⚠️ Old values	✅ Yes	Safe
+DELETE	✅ Selected rows	✅ Yes	Safe
+MERGE	⚠️ Conditional	✅ Yes	Safe
+
+
+
+🧾 DML COMMANDS – SQL SYNTAX
+🔹 INSERT
+INSERT INTO table_name (column1, column2, ...)
+VALUES (value1, value2, ...);
+
+
+Insert all columns
+
+INSERT INTO table_name
+VALUES (value1, value2, ...);
+
+🔹 UPDATE
+UPDATE table_name
+SET column1 = value1, column2 = value2
+WHERE condition;
+
+
+⚠️ Without WHERE → updates all rows
+
+🔹 DELETE
+DELETE FROM table_name
+WHERE condition;
+
+
+Delete all rows
+
+DELETE FROM table_name;
+
+🔹 MERGE (Advanced / Interview)
+MERGE INTO target_table t
+USING source_table s
+ON condition
+WHEN MATCHED THEN
+  UPDATE SET column = value
+WHEN NOT MATCHED THEN
+  INSERT (column1, column2)
+  VALUES (value1, value2);
+
+🧠 SHORT EXAM MEMORY TRICK
+INSERT → VALUES
+UPDATE → SET + WHERE
+DELETE → FROM + WHERE
+MERGE  → MATCHED / NOT MATCHED
+
+
+Just tell me 👍

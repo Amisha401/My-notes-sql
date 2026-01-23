@@ -1,0 +1,79 @@
+🧠 SQL AGGREGATE FUNCTIONS
+
+➡ Used to perform calculations on a set of rows
+➡ Returns single value
+
+🔹 1. COUNT()
+
+👉 Counts number of rows
+
+Syntax
+COUNT(*)
+COUNT(column_name)
+
+Example
+SELECT COUNT(*) FROM Student;
+SELECT COUNT(age) FROM Student;
+
+
+📌 COUNT(*) → counts all rows
+📌 COUNT(column) → ignores NULL values
+
+🔹 2. SUM()
+
+👉 Adds total of a numeric column
+
+Syntax
+SUM(column_name)
+
+Example
+SELECT SUM(salary) FROM Employee;
+
+
+⚠️ Works only on numeric data
+
+🔹 3. AVG()
+
+👉 Calculates average value
+
+Syntax
+AVG(column_name)
+
+Example
+SELECT AVG(marks) FROM Student;
+
+
+📌 Ignores NULL values
+
+🔹 4. MAX()
+
+👉 Returns highest value
+
+Syntax
+MAX(column_name)
+
+Example
+SELECT MAX(marks) FROM Student;
+
+
+✔ Works with numbers, dates, strings
+
+🔹 5. MIN()
+
+👉 Returns lowest value
+
+Syntax
+MIN(column_name)
+
+Example
+SELECT MIN(salary) FROM Employee;
+
+🧪 AGGREGATE FUNCTIONS WITH WHERE
+SELECT COUNT(*)
+FROM Student
+WHERE marks > 60;
+
+🧠 AGGREGATE FUNCTIONS WITH GROUP BY
+SELECT department, AVG(salary)
+FROM Employee
+GROUP BY department;
